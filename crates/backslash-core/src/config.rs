@@ -117,6 +117,10 @@ pub enum Theme {
     System,
     Light,
     Dark,
+    /// The night violet and magenta of the logo and website.
+    Backslash,
+    #[serde(rename = "backslash-light")]
+    BackslashLight,
     Nord,
     Dracula,
     #[serde(rename = "catppuccin-mocha")]
@@ -131,10 +135,12 @@ pub enum Theme {
 }
 
 impl Theme {
-    pub const ALL: [Theme; 10] = [
+    pub const ALL: [Theme; 12] = [
         Self::System,
         Self::Light,
         Self::Dark,
+        Self::Backslash,
+        Self::BackslashLight,
         Self::Nord,
         Self::Dracula,
         Self::CatppuccinMocha,
@@ -149,6 +155,8 @@ impl Theme {
             Self::System => "System",
             Self::Light => "Light",
             Self::Dark => "Dark",
+            Self::Backslash => "Backslash",
+            Self::BackslashLight => "Backslash Light",
             Self::Nord => "Nord",
             Self::Dracula => "Dracula",
             Self::CatppuccinMocha => "Catppuccin Mocha",
@@ -163,7 +171,7 @@ impl Theme {
     pub fn is_dark(self) -> Option<bool> {
         match self {
             Self::System => None,
-            Self::Light | Self::CatppuccinLatte | Self::SolarizedLight => Some(false),
+            Self::Light | Self::BackslashLight | Self::CatppuccinLatte | Self::SolarizedLight => Some(false),
             _ => Some(true),
         }
     }

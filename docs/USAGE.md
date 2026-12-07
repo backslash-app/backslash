@@ -143,8 +143,8 @@ also edit them by hand or keep them in your dotfiles.
 `~/.config/backslash/config.toml`:
 
 ```toml
-theme = "system"          # "light", "dark", "nord", "dracula", "catppuccin-mocha", "catppuccin-latte",
-                          # "gruvbox", "solarized-light", "tokyo-night"
+theme = "system"          # "light", "dark", "backslash", "backslash-light", "nord", "dracula",
+                          # "catppuccin-mocha", "catppuccin-latte", "gruvbox", "solarized-light", "tokyo-night"
 accent = "theme"          # the theme's own, or "indigo", "blue", "green", "orange", "pink", "graphite"
 density = "comfortable"   # or "compact"
 window_size = "medium"    # "small" or "large"

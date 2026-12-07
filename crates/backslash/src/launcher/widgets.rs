@@ -14,6 +14,15 @@ pub fn label(text: &str, class: &str) -> gtk::Label {
     l
 }
 
+/// A group title in a list, written like a code comment: `// acme/api`.
+/// Assistive technologies read the title alone.
+pub fn section_header(text: &str) -> gtk::Label {
+    let l = label("", "section-header");
+    l.set_markup(&format!("<span alpha=\"55%\">//</span> {}", gtk::glib::markup_escape_text(text)));
+    l.update_property(&[gtk::accessible::Property::Label(text)]);
+    l
+}
+
 /// Keyboard keys as small caps: `Actions [Ctrl] [K]`.
 pub fn key_hint(text: &str, keys: &str) -> gtk::Box {
     let b = gtk::Box::new(gtk::Orientation::Horizontal, 4);

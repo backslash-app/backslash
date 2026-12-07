@@ -942,6 +942,8 @@ pub fn builtin_rows(s: &mut State, builtin: Builtin, query: &str) -> Vec<Row> {
                         Theme::System => ("Follow the desktop's light or dark preference", "bs-monitor"),
                         Theme::Light => ("Bright and calm", "bs-sun"),
                         Theme::Dark => ("Easy on the eyes at night", "bs-moon"),
+                        Theme::Backslash => ("Night violet and magenta, like the logo", "bs-terminal"),
+                        Theme::BackslashLight => ("Violet ink and magenta on paper", "bs-terminal"),
                         t if t.is_dark() == Some(false) => ("A light theme", "bs-palette"),
                         _ => ("A dark theme", "bs-palette"),
                     };

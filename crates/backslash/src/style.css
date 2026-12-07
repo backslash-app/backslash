@@ -1,30 +1,38 @@
-/* Backslash layout. Colors are named (@bs_*) and come from the light or dark
- * palette in theme.rs. Override anything, colors included, in
- * ~/.config/backslash/style.css, e.g.  @define-color bs_accent #c2410c;  */
+/* Backslash layout, in the type of a terminal: monospace everywhere, square
+ * corners, dashed rules, the selection marked by a bar, active choices in
+ * inverse video. Colors are named (@bs_*) and come from the palette in
+ * theme.rs, so every theme keeps its own colors. Override anything, colors
+ * included, in ~/.config/backslash/style.css, e.g.  @define-color bs_accent #c2410c;  */
 
 window.launcher,
 window.bs-settings {
   color: @bs_fg;
-  font-family: "Inter", "Inter Variable", "Cantarell", "Noto Sans", sans-serif;
-  font-size: 13.5px;
+  font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "Geist Mono", "Fira Code", "Cascadia Code",
+    "DejaVu Sans Mono", monospace;
+  font-size: 13px;
 }
 
 window.launcher {
   background: transparent;
 }
 
+window.launcher scrollbar slider,
+window.bs-settings scrollbar slider {
+  border-radius: 0;
+}
+
 .panel {
   background-color: @bs_bg;
-  border: 1px solid @bs_border;
-  border-radius: 14px;
+  border: 1px solid alpha(@bs_fg, 0.16);
+  border-radius: 0;
   margin: 14px;
-  box-shadow: 0 24px 60px @bs_shadow;
+  box-shadow: 0 24px 60px @bs_shadow, 6px 6px 0 alpha(@bs_accent, 0.32);
 }
 
 .mono,
 .kbd,
 .key {
-  font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+  font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "Geist Mono", "Fira Code", "DejaVu Sans Mono", monospace;
 }
 
 /* --- Search bar ----------------------------------------------------------- */
@@ -38,12 +46,20 @@ window.launcher {
   color: @bs_faint;
 }
 
+/* The prompt: a backslash in the accent, like a shell waiting for you. */
+.header .prompt {
+  color: @bs_accent;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 -2px 0 2px;
+}
+
 .header .search {
   background: none;
   border: none;
   box-shadow: none;
   outline: none;
-  font-size: 16px;
+  font-size: 15px;
   color: @bs_fg;
   caret-color: @bs_accent;
   padding: 0;
@@ -55,45 +71,47 @@ window.launcher {
 }
 
 .crumb {
-  background: @bs_surface;
+  background: @bs_accent_bg;
   color: @bs_fg;
   border: none;
-  box-shadow: none;
-  border-radius: 8px;
-  padding: 3px 9px 3px 5px;
+  box-shadow: inset 2px 0 0 @bs_accent;
+  border-radius: 0;
+  padding: 3px 9px 3px 7px;
   min-height: 0;
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .crumb:hover {
-  background: alpha(@bs_fg, 0.1);
+  background: alpha(@bs_accent, 0.24);
 }
 
 .crumb .sep {
-  color: @bs_faint;
+  color: @bs_accent;
 }
 
 .chip {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 3px 10px;
+  padding: 3px 9px;
   min-height: 0;
-  border-radius: 7px;
-  border: 1px solid @bs_border;
+  border-radius: 0;
+  border: 1px dashed alpha(@bs_fg, 0.22);
   box-shadow: none;
   background: none;
   color: @bs_dim;
 }
 
 .chip:hover {
-  background: alpha(@bs_fg, 0.05);
+  background: alpha(@bs_fg, 0.06);
+  color: @bs_fg;
 }
 
+/* The active filter in inverse video. */
 .chip.active {
-  background: @bs_surface;
-  border-color: transparent;
-  color: @bs_fg;
+  background: @bs_fg;
+  border: 1px solid @bs_fg;
+  color: @bs_bg;
 }
 
 .filters {
@@ -104,6 +122,13 @@ window.launcher {
   background-color: @bs_divider;
   min-height: 1px;
   min-width: 1px;
+}
+
+/* The rules across the panel are dashed. */
+.panel > .divider {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(to right, alpha(@bs_fg, 0.16) 0px, alpha(@bs_fg, 0.16) 4px,
+    transparent 4px, transparent 8px);
 }
 
 /* --- Results ------------------------------------------------------------- */
@@ -119,7 +144,7 @@ window.launcher {
 }
 
 .results row {
-  border-radius: 8px;
+  border-radius: 0;
   padding: 0 10px;
   min-height: 40px;
   margin: 0;
@@ -133,6 +158,7 @@ window.launcher {
 
 .results row:selected {
   background-color: @bs_selected;
+  box-shadow: inset 2px 0 0 @bs_accent;
 }
 
 /* Skeleton: the shape of a list while a command loads. Desktops with
@@ -162,21 +188,19 @@ window.launcher {
 
 .bone {
   background-color: @bs_surface;
-  border-radius: 5px;
+  border-radius: 0;
   animation: bone-pulse 900ms ease-in-out infinite alternate;
 }
 
-.bone-icon {
-  border-radius: 7px;
-}
-
+.bone-icon,
 .bone-tile {
-  border-radius: 10px;
+  border-radius: 0;
 }
 
+/* "// acme/api": the "//" is drawn by the code, dimmed. */
 .section-header {
   color: @bs_faint;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   padding: 12px 10px 5px;
 }
@@ -198,7 +222,7 @@ window.launcher {
 }
 
 .tile {
-  border-radius: 7px;
+  border-radius: 0;
 }
 
 .tile.app {
@@ -214,33 +238,34 @@ window.launcher {
 }
 
 .swatch {
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid @bs_border;
 }
 
 .accessory {
   color: @bs_dim;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .tag {
   background-color: @bs_surface;
-  border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 11.5px;
-  font-weight: 500;
+  border-radius: 0;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
   color: @bs_dim;
 }
 
 .kbd,
 .key {
   background-color: @bs_surface;
-  border: 1px solid @bs_border;
-  border-radius: 5px;
-  padding: 0 6px;
+  border: 1px solid alpha(@bs_fg, 0.18);
+  border-bottom-width: 2px;
+  border-radius: 0;
+  padding: 0 5px;
   color: @bs_dim;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 10.5px;
+  font-weight: 600;
 }
 
 .avatar {
@@ -271,12 +296,12 @@ window.launcher {
 
 .answer .result {
   font-size: 28px;
-  font-weight: 650;
+  font-weight: 800;
   color: @bs_fg;
 }
 
 .answer .expression {
-  font-size: 13px;
+  font-size: 12.5px;
   color: @bs_dim;
 }
 
@@ -292,34 +317,34 @@ window.launcher {
 }
 
 .preview-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .stat {
   background-color: @bs_bg;
-  border: 1px solid @bs_border;
-  border-radius: 10px;
+  border: 1px dashed alpha(@bs_fg, 0.2);
+  border-radius: 0;
   padding: 8px 12px;
 }
 
 .stat-value {
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .stat-label {
-  font-size: 11.5px;
+  font-size: 11px;
   color: @bs_dim;
 }
 
 .meta-label {
   color: @bs_faint;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .meta-value {
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .meta-value.link {
@@ -327,23 +352,25 @@ window.launcher {
 }
 
 .meta-separator {
-  background-color: @bs_divider;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(to right, alpha(@bs_fg, 0.16) 0px, alpha(@bs_fg, 0.16) 4px,
+    transparent 4px, transparent 8px);
   min-height: 1px;
   margin: 2px 0;
 }
 
 progressbar.meta-progress trough {
   min-width: 40px;
-  min-height: 5px;
-  border-radius: 3px;
+  min-height: 6px;
+  border-radius: 0;
   background-color: @bs_surface;
   border: none;
 }
 
 progressbar.meta-progress progress {
   min-width: 0;
-  min-height: 5px;
-  border-radius: 3px;
+  min-height: 6px;
+  border-radius: 0;
   background-color: @bs_green;
   border: none;
 }
@@ -351,26 +378,25 @@ progressbar.meta-progress progress {
 .preview-body-box {
   background-color: @bs_bg;
   border: 1px solid @bs_divider;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 .preview-body {
-  font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+  font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "Geist Mono", "Fira Code", "DejaVu Sans Mono", monospace;
   font-size: 12px;
   padding: 10px 12px;
 }
 
 .preview-body.preview-prose {
-  font-family: "Inter", "Cantarell", "Noto Sans", sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .preview-text {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .big-swatch {
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid @bs_border;
   min-height: 120px;
 }
@@ -382,12 +408,12 @@ progressbar.meta-progress progress {
 /* --- Empty, detail, form -------------------------------------------------- */
 
 .empty .title {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .empty .subtitle {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .empty glyph {
@@ -396,7 +422,7 @@ progressbar.meta-progress progress {
 
 .detail {
   padding: 22px 26px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .detail-stats {
@@ -418,8 +444,8 @@ progressbar.meta-progress progress {
 .form textview,
 .form dropdown > button {
   background-color: @bs_preview_bg;
-  border: 1px solid @bs_border;
-  border-radius: 8px;
+  border: 1px solid alpha(@bs_fg, 0.16);
+  border-radius: 0;
   color: @bs_fg;
   box-shadow: none;
   min-height: 32px;
@@ -428,6 +454,7 @@ progressbar.meta-progress progress {
 .form entry:focus-within,
 .form passwordentry:focus-within {
   border-color: @bs_accent;
+  box-shadow: 3px 3px 0 alpha(@bs_accent, 0.25);
 }
 
 .form textview text {
@@ -437,8 +464,8 @@ progressbar.meta-progress progress {
 
 .form .field-title {
   color: @bs_dim;
-  font-weight: 500;
-  font-size: 12.5px;
+  font-weight: 600;
+  font-size: 12px;
 }
 
 /* --- Footer --------------------------------------------------------------- */
@@ -446,7 +473,7 @@ progressbar.meta-progress progress {
 .footer {
   padding: 0 14px;
   min-height: 40px;
-  font-size: 12px;
+  font-size: 11.5px;
   color: @bs_dim;
   background-color: @bs_preview_bg;
 }
@@ -457,7 +484,7 @@ progressbar.meta-progress progress {
 
 .footer .primary {
   color: @bs_fg;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .footer .vsep {
@@ -471,7 +498,7 @@ progressbar.meta-progress progress {
 }
 
 .toast {
-  font-weight: 500;
+  font-weight: 600;
   color: @bs_fg;
 }
 
@@ -481,7 +508,8 @@ progressbar.meta-progress progress {
 /* A confirmation over the whole panel before it hides: "Copied 1.2.3.4". */
 .hud {
   background-color: @bs_bg;
-  border-radius: 14px;
+  border: 1px solid alpha(@bs_fg, 0.16);
+  border-radius: 0;
   margin: 15px;
   padding: 24px;
 }
@@ -490,8 +518,8 @@ progressbar.meta-progress progress {
 
 .hud .hud-text {
   color: @bs_fg;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .footer .primary.confirm {
@@ -503,13 +531,13 @@ progressbar.meta-progress progress {
 .actions-panel {
   color: @bs_fg;
   background-color: @bs_bg;
-  border: 1px solid @bs_border;
-  border-radius: 12px;
-  box-shadow: 0 18px 46px @bs_shadow;
+  border: 1px solid alpha(@bs_fg, 0.18);
+  border-radius: 0;
+  box-shadow: 0 18px 46px @bs_shadow, 5px 5px 0 alpha(@bs_accent, 0.3);
 }
 
 .dark .actions-panel {
-  background-color: #1e1e24;
+  background-color: mix(@bs_bg, @bs_surface, 0.45);
 }
 
 .actions-panel .actions-search {
@@ -519,7 +547,7 @@ progressbar.meta-progress progress {
   outline: none;
   padding: 0;
   min-height: 0;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .actions-panel .actions-head {
@@ -528,7 +556,7 @@ progressbar.meta-progress progress {
 
 .actions-panel .actions-context {
   color: @bs_faint;
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .actions-panel list {
@@ -538,7 +566,7 @@ progressbar.meta-progress progress {
 
 .actions-panel row {
   color: @bs_fg;
-  border-radius: 7px;
+  border-radius: 0;
   padding: 0 10px;
   min-height: 34px;
   background: none;
@@ -546,6 +574,7 @@ progressbar.meta-progress progress {
 
 .actions-panel row:selected {
   background-color: @bs_selected;
+  box-shadow: inset 2px 0 0 @bs_accent;
 }
 
 .actions-panel glyph,
@@ -565,15 +594,17 @@ progressbar.meta-progress progress {
 }
 
 .grid-cell {
-  border-radius: 12px;
+  border-radius: 0;
+  border: 1px dashed alpha(@bs_fg, 0.1);
   padding: 12px 6px 8px;
   min-height: 92px;
-  background-color: alpha(@bs_fg, 0.035);
+  background-color: alpha(@bs_fg, 0.03);
   transition: background-color 90ms ease-out;
 }
 
 .grid-cell.selected {
   background-color: @bs_selected;
+  border: 1px solid @bs_accent;
 }
 
 .grid-cell .emoji-icon {
@@ -581,7 +612,7 @@ progressbar.meta-progress progress {
 }
 
 .grid-title {
-  font-size: 11.5px;
+  font-size: 11px;
   color: @bs_dim;
 }
 
@@ -598,7 +629,7 @@ window.bs-settings {
 .bs-settings headerbar {
   background: @bs_preview_bg;
   color: @bs_fg;
-  border-bottom: 1px solid @bs_divider;
+  border-bottom: 1px dashed alpha(@bs_fg, 0.16);
   box-shadow: none;
   min-height: 44px;
 }
@@ -612,15 +643,15 @@ window.bs-settings {
   color: @bs_dim;
   box-shadow: none;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   min-width: 28px;
   min-height: 28px;
   padding: 0;
 }
 
 .bs-settings .settings-close:hover {
-  background: @bs_surface;
-  color: @bs_fg;
+  background: @bs_fg;
+  color: @bs_bg;
 }
 
 .bs-settings windowcontrols button {
@@ -628,6 +659,7 @@ window.bs-settings {
   color: @bs_dim;
   box-shadow: none;
   border: none;
+  border-radius: 0;
 }
 
 .bs-settings windowcontrols button:hover {
@@ -641,7 +673,7 @@ window.bs-settings {
 }
 
 .settings-sidebar row {
-  border-radius: 7px;
+  border-radius: 0;
   padding: 0 10px;
   min-height: 34px;
   color: @bs_dim;
@@ -650,6 +682,7 @@ window.bs-settings {
 
 .settings-sidebar row:selected {
   background-color: @bs_selected;
+  box-shadow: inset 2px 0 0 @bs_accent;
   color: @bs_fg;
 }
 
@@ -658,8 +691,8 @@ window.bs-settings {
 }
 
 .settings-heading {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
   color: @bs_faint;
   margin: 18px 0 8px 2px;
 }
@@ -670,12 +703,12 @@ window.bs-settings {
 
 .card {
   background-color: @bs_preview_bg;
-  border: 1px solid @bs_border;
-  border-radius: 11px;
+  border: 1px solid alpha(@bs_fg, 0.12);
+  border-radius: 0;
 }
 
 .dark .card {
-  background-color: #1c1c21;
+  background-color: mix(@bs_bg, @bs_surface, 0.35);
 }
 
 .card-row {
@@ -685,31 +718,33 @@ window.bs-settings {
 
 .card-row + .card-row,
 .card > box + box {
-  border-top: 1px solid @bs_divider;
+  border-top: 1px dashed alpha(@bs_fg, 0.12);
 }
 
 .card-title {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .card-subtitle {
   color: @bs_faint;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .bs-settings switch {
   background: @bs_surface;
-  border: none;
-  border-radius: 999px;
+  border: 1px solid alpha(@bs_fg, 0.16);
+  border-radius: 0;
 }
 
 .bs-settings switch:checked {
   background: @bs_accent;
+  border-color: @bs_accent;
 }
 
 .bs-settings switch slider {
   background: #ffffff;
   border: none;
+  border-radius: 0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
@@ -719,8 +754,8 @@ window.bs-settings {
 .bs-settings passwordentry,
 .bs-settings spinbutton {
   background: @bs_bg;
-  border: 1px solid @bs_border;
-  border-radius: 7px;
+  border: 1px solid alpha(@bs_fg, 0.16);
+  border-radius: 0;
   box-shadow: none;
   color: @bs_fg;
   min-height: 28px;
@@ -728,17 +763,19 @@ window.bs-settings {
 }
 
 .bs-settings button.flat-button:hover {
-  background: @bs_surface;
+  background: @bs_fg;
+  color: @bs_bg;
 }
 
 .bs-settings button.suggested {
   background: @bs_accent;
   color: @bs_on_accent;
   border: none;
-  border-radius: 7px;
+  border-radius: 0;
   padding: 0 14px;
   min-height: 30px;
-  font-weight: 500;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 alpha(@bs_fg, 0.22);
 }
 
 .bs-settings button.danger {
@@ -747,7 +784,7 @@ window.bs-settings {
 
 .segmented {
   background-color: @bs_surface;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 2px;
 }
 
@@ -755,18 +792,19 @@ window.bs-settings {
   background: none;
   border: none;
   box-shadow: none;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 3px 12px;
   min-height: 0;
   color: @bs_dim;
   font-weight: 500;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
+/* The active segment in inverse video. */
 .segmented button.active {
-  background: @bs_bg;
-  color: @bs_fg;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  background: @bs_fg;
+  color: @bs_bg;
+  box-shadow: none;
 }
 
 .bs-settings textview,
@@ -783,7 +821,7 @@ window.bs-settings {
   min-width: 20px;
   min-height: 20px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 0;
   border: 2px solid transparent;
   box-shadow: none;
 }
@@ -799,28 +837,29 @@ window.bs-settings {
 .theme-tile {
   min-height: 52px;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 2px solid @bs_border;
+  border-radius: 0;
+  border: 2px solid alpha(@bs_fg, 0.12);
   box-shadow: none;
 }
 
 .theme-tile.active {
   border-color: @bs_accent;
+  box-shadow: 3px 3px 0 alpha(@bs_accent, 0.35);
 }
 
 .theme-tile label {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
 .theme-accent {
   min-height: 6px;
   min-width: 28px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .shortcut-capture {
-  font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-family: "JetBrains Mono", "Geist Mono", "DejaVu Sans Mono", monospace;
   font-size: 12px;
 }
 
@@ -836,14 +875,14 @@ window.bs-settings {
 /* "Backslash 0.5.0 is available" after the footer's context line. */
 .footer .update-pill {
   margin: 0 0 0 10px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   min-height: 16px;
-  border-radius: 999px;
+  border-radius: 0;
   border: none;
   box-shadow: none;
-  background: alpha(@bs_accent, 0.16);
-  color: @bs_accent;
+  background: @bs_accent;
+  color: @bs_on_accent;
   font-size: 0.85em;
-  font-weight: 600;
+  font-weight: 700;
 }
-.footer .update-pill:hover { background: alpha(@bs_accent, 0.26); }
+.footer .update-pill:hover { background: alpha(@bs_accent, 0.85); }

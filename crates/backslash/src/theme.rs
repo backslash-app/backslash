@@ -124,6 +124,60 @@ const fn named(base: [&'static str; 6], c: [&'static str; 9], accent: &'static s
     }
 }
 
+/// The website's night violet with the logo's magenta.
+const BACKSLASH: Palette = Palette {
+    bg: "#100d17",
+    panel: "#0c0a12",
+    raise: "#1f1a2b",
+    line: "rgba(255, 255, 255, 0.10)",
+    fg: "#f1eef8",
+    dim: "#aaa4bb",
+    faint: "#8a839c",
+    shadow: "rgba(0, 0, 0, 0.6)",
+    selection: 0.16,
+    colors: [
+        ("red", "#ff6b8b"),
+        ("orange", "#ff9e64"),
+        ("yellow", "#ffd36b"),
+        ("green", "#8fe3a2"),
+        ("blue", "#7cc4ff"),
+        ("purple", "#b48cff"),
+        ("teal", "#5ee6d0"),
+        ("pink", "#ff5ad9"),
+        ("gray", "#8a839c"),
+    ],
+    pill: 0.16,
+    accent: "#ff5ad9",
+    on_accent: "#100d17",
+};
+
+/// The same on paper: violet ink, a deep magenta accent.
+const BACKSLASH_LIGHT: Palette = Palette {
+    bg: "#fcfaff",
+    panel: "#f5f1fb",
+    raise: "#ebe5f5",
+    line: "rgba(40, 10, 70, 0.10)",
+    fg: "#1a1424",
+    dim: "#4f4760",
+    faint: "#6b6280",
+    shadow: "rgba(40, 10, 70, 0.22)",
+    selection: 0.10,
+    colors: [
+        ("red", "#c8203f"),
+        ("orange", "#b45309"),
+        ("yellow", "#8a6100"),
+        ("green", "#16794a"),
+        ("blue", "#1f5fd1"),
+        ("purple", "#7a22d6"),
+        ("teal", "#0f7a7a"),
+        ("pink", "#b8139c"),
+        ("gray", "#6b6280"),
+    ],
+    pill: 0.11,
+    accent: "#b8139c",
+    on_accent: "#ffffff",
+};
+
 const NORD: Palette = dark(
     ["#2e3440", "#2b303b", "#3b4252", "#eceff4", "#c2c9d6", "#8f9ab0"],
     ["#bf616a", "#d08770", "#ebcb8b", "#a3be8c", "#81a1c1", "#b48ead", "#8fbcbb", "#c895b5", "#8f9ab0"],
@@ -166,6 +220,8 @@ fn palette(theme: Theme, system_dark: bool) -> &'static Palette {
         Theme::System if system_dark => &DARK,
         Theme::System | Theme::Light => &LIGHT,
         Theme::Dark => &DARK,
+        Theme::Backslash => &BACKSLASH,
+        Theme::BackslashLight => &BACKSLASH_LIGHT,
         Theme::Nord => &NORD,
         Theme::Dracula => &DRACULA,
         Theme::CatppuccinMocha => &MOCHA,
@@ -381,5 +437,6 @@ mod tests {
         assert!(palette_css(Theme::Dracula, false, Accent::Blue).contains("bs_accent #58a6ff"));
         assert!(palette_css(Theme::SolarizedLight, true, Accent::Blue).contains("bs_accent #0969da"));
         assert!(palette_css(Theme::System, true, Accent::Theme).contains("bs_bg #141417"));
+        assert!(palette_css(Theme::Backslash, false, Accent::Theme).contains("bs_accent #ff5ad9"));
     }
 }

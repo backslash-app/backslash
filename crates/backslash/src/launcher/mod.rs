@@ -344,8 +344,13 @@ impl Launcher {
         crumb.append(&crumb_label);
         back.set_child(Some(&crumb));
         back.set_tooltip_text(Some("Back (Esc)"));
-        let search_icon: gtk::Widget = crate::glyphs::Glyph::new("bs-search", 18).upcast();
-        search_icon.add_css_class("search-icon");
+        // The prompt: a backslash, like a shell waiting for a command.
+        let prompt = gtk::Label::new(Some("\\"));
+        prompt.add_css_class("search-icon");
+        prompt.add_css_class("prompt");
+        prompt.set_valign(gtk::Align::Center);
+        prompt.update_property(&[gtk::accessible::Property::Label("Search")]);
+        let search_icon: gtk::Widget = prompt.upcast();
         let entry = gtk::Entry::new();
         entry.add_css_class("search");
         entry.set_has_frame(false);
@@ -894,7 +899,7 @@ impl Launcher {
             let current = sections.get(row.index() as usize).cloned().flatten();
             let previous = before.and_then(|b| sections.get(b.index() as usize).cloned().flatten());
             match current {
-                Some(s) if previous.as_ref() != Some(&s) => row.set_header(Some(&label(&s, "section-header"))),
+                Some(s) if previous.as_ref() != Some(&s) => row.set_header(Some(&widgets::section_header(&s))),
                 _ => row.set_header(gtk::Widget::NONE),
             }
         });
@@ -1539,7 +1544,7 @@ impl Launcher {
             if flow.is_none() || row.section.as_deref() != section {
                 section = row.section.as_deref();
                 if let Some(title) = section {
-                    self.grid_box.append(&label(title, "section-header"));
+                    self.grid_box.append(&widgets::section_header(title));
                 }
                 let f = gtk::FlowBox::builder()
                     .selection_mode(gtk::SelectionMode::None)
@@ -2414,7 +2419,7 @@ impl Launcher {
             let previous = before.and_then(|b| sections_for_header.get(b.index() as usize).cloned().flatten());
             match current {
                 Some(s) if previous.as_ref() != Some(&s) => {
-                    let h = label(&s, "section-header");
+                    let h = widgets::section_header(&s);
                     h.set_margin_start(4);
                     row.set_header(Some(&h));
                 }

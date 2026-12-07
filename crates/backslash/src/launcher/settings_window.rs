@@ -86,8 +86,8 @@ fn theme_picker(current: Theme, on_pick: impl Fn(Theme) + 'static) -> gtk::Widge
     let flow = gtk::FlowBox::new();
     flow.add_css_class("theme-picker");
     flow.set_selection_mode(gtk::SelectionMode::None);
-    flow.set_max_children_per_line(5);
-    flow.set_min_children_per_line(5);
+    flow.set_max_children_per_line(6);
+    flow.set_min_children_per_line(6);
     flow.set_homogeneous(true);
     flow.set_column_spacing(10);
     flow.set_row_spacing(10);
