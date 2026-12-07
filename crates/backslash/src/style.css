@@ -26,7 +26,9 @@ window.bs-settings scrollbar slider {
   border: 1px solid alpha(@bs_fg, 0.16);
   border-radius: 0;
   margin: 14px;
-  box-shadow: 0 24px 60px @bs_shadow, 6px 6px 0 alpha(@bs_accent, 0.32);
+  /* Within the 14px margin around the panel: a wider shadow is cut off at
+     the window's edge, a hard rectangle on the desktop. */
+  box-shadow: 0 5px 12px -3px @bs_shadow, 0 0 1px alpha(black, 0.3);
 }
 
 .mono,
