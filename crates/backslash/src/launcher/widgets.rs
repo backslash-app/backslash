@@ -366,6 +366,9 @@ fn metadata_value(m: &MetadataEntry) -> gtk::Widget {
         flow.set_column_spacing(4);
         flow.set_row_spacing(4);
         flow.set_max_children_per_line(8);
+        // A few pills stay on one line: measured narrower, the flow wrapped
+        // them at a height its row had not been given, over the next line.
+        flow.set_min_children_per_line(m.tags.len().clamp(1, 3) as u32);
         flow.set_hexpand(true);
         // Pills hug their text: no stretching to the line's width or height.
         flow.set_halign(gtk::Align::Start);
