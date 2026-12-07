@@ -19,6 +19,7 @@ mod scaffold;
 mod theme;
 mod tray;
 mod tray_items;
+mod wrap;
 
 use std::path::PathBuf;
 

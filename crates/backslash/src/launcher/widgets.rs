@@ -361,33 +361,19 @@ fn metadata_value(m: &MetadataEntry) -> gtk::Widget {
         b.append(&value);
     }
     if !m.tags.is_empty() {
-        let flow = gtk::FlowBox::new();
-        flow.set_selection_mode(gtk::SelectionMode::None);
-        flow.set_column_spacing(4);
-        flow.set_row_spacing(4);
-        flow.set_max_children_per_line(8);
-        // A few pills stay on one line: measured narrower, the flow wrapped
-        // them at a height its row had not been given, over the next line.
-        flow.set_min_children_per_line(m.tags.len().clamp(1, 3) as u32);
-        flow.set_hexpand(true);
-        // Pills hug their text: no stretching to the line's width or height.
-        flow.set_halign(gtk::Align::Start);
-        flow.set_valign(gtk::Align::Center);
+        let tags = crate::wrap::WrapBox::new();
+        tags.set_hexpand(true);
+        tags.set_valign(gtk::Align::Center);
         for t in &m.tags {
             let tag = label(&t.text, "tag");
-            tag.set_halign(gtk::Align::Start);
-            tag.set_valign(gtk::Align::Center);
+            // Longer than the line: cut, rather than widening the window.
+            tag.set_ellipsize(gtk::pango::EllipsizeMode::End);
             if let Some(c) = &t.color {
                 tag.add_css_class(&format!("accent-{}", icons::css_name(c)));
             }
-            flow.append(&tag);
-            if let Some(child) = flow.last_child() {
-                child.set_focusable(false);
-                child.set_halign(gtk::Align::Start);
-                child.set_valign(gtk::Align::Center);
-            }
+            tags.append(&tag);
         }
-        b.append(&flow);
+        b.append(&tags);
     }
     b.upcast()
 }
