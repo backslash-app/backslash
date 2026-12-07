@@ -211,11 +211,11 @@ window.bs-settings scrollbar slider {
   padding-top: 8px;
 }
 
-.title {
+.item-title {
   font-weight: 500;
 }
 
-.subtitle {
+.item-subtitle {
   color: @bs_dim;
 }
 
@@ -409,12 +409,12 @@ progressbar.meta-progress progress {
 
 /* --- Empty, detail, form -------------------------------------------------- */
 
-.empty .title {
+.empty .item-title {
   font-size: 14px;
   font-weight: 700;
 }
 
-.empty .subtitle {
+.empty .item-subtitle {
   font-size: 12.5px;
 }
 

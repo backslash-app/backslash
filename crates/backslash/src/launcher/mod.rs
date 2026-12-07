@@ -409,8 +409,8 @@ impl Launcher {
         empty.set_valign(gtk::Align::Center);
         let empty_icon = crate::glyphs::Glyph::new("bs-search", 40);
         empty_icon.set_margin_bottom(6);
-        let empty_title = label("", "title");
-        let empty_subtitle = label("", "subtitle");
+        let empty_title = label("", "item-title");
+        let empty_subtitle = label("", "item-subtitle");
         empty_title.set_xalign(0.5);
         empty_subtitle.set_xalign(0.5);
         empty.append(&empty_icon);
@@ -2388,7 +2388,7 @@ impl Launcher {
                 w.add_css_class("destructive");
             }
             b.append(&w);
-            let title = label(&a.title, "title");
+            let title = label(&a.title, "item-title");
             title.set_hexpand(true);
             title.set_ellipsize(gtk::pango::EllipsizeMode::End);
             if a.destructive {

@@ -336,7 +336,7 @@ impl Launcher {
         for (_, title, icon) in PAGES {
             let b = gtk::Box::new(gtk::Orientation::Horizontal, 10);
             b.append(&Glyph::new(icon, 15));
-            b.append(&label(title, "title"));
+            b.append(&label(title, "item-title"));
             sidebar.append(&b);
         }
         let stack = gtk::Stack::new();
@@ -559,11 +559,11 @@ impl Launcher {
                 let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
                 let icon = Icon::Spec(m.extension.icon.clone().unwrap_or_else(|| "bs-package".into()));
                 row.append(&icons::tile(Some(&icon), Some(tint_for(id)), 22));
-                let name = label(&m.extension.title, "title");
+                let name = label(&m.extension.title, "item-title");
                 name.set_hexpand(true);
                 name.set_ellipsize(gtk::pango::EllipsizeMode::End);
                 if !s.config.is_enabled(id) {
-                    name.add_css_class("subtitle");
+                    name.add_css_class("item-subtitle");
                 }
                 row.append(&name);
                 if s.catalog.updates.contains(id) {
@@ -641,7 +641,7 @@ impl Launcher {
         }));
         page.append(&head);
         if !m.extension.description.is_empty() {
-            let d = label(&m.extension.description, "subtitle");
+            let d = label(&m.extension.description, "item-subtitle");
             d.set_wrap(true);
             d.set_margin_top(12);
             page.append(&d);

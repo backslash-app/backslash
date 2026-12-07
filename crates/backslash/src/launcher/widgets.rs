@@ -85,7 +85,7 @@ pub fn row_widget(row: &Row) -> gtk::ListBoxRow {
     };
     b.append(&icon);
     // The title gets the room; the subtitle and accessories keep theirs.
-    let title = label(&row.title, "title");
+    let title = label(&row.title, "item-title");
     title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     title.set_hexpand(true);
     let text = gtk::Box::new(gtk::Orientation::Horizontal, 8);
@@ -202,7 +202,7 @@ pub fn fill_preview(container: &gtk::Box, preview: &Preview) {
     title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     names.append(&title);
     if let Some(subtitle) = &preview.subtitle {
-        let s = label(subtitle, "subtitle");
+        let s = label(subtitle, "item-subtitle");
         s.set_wrap(true);
         s.set_lines(2);
         s.set_ellipsize(gtk::pango::EllipsizeMode::End);
