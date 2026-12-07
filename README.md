@@ -1,28 +1,23 @@
-<p align="center"><img src="docs/media/logo.svg" width="112" alt="Backslash logo"/></p>
-
-<h1 align="center">Backslash</h1>
-
-<p align="center"><b>The launcher your Linux desktop deserves.</b><br/>
-Apps, files, clipboard, math, and your whole dev stack, one keystroke away.</p>
+<p align="center"><img src="docs/media/banner.png" width="100%" alt="Backslash: the launcher your Linux desktop deserves. Press Super + Space."/></p>
 
 <p align="center">
-  <a href="https://www.getbackslash.com"><img src="https://img.shields.io/badge/website-getbackslash.com-ff5ad9?style=flat-square" alt="Website: getbackslash.com"/></a>
-  <a href="https://github.com/backslash-app/backslash/releases/latest"><img src="https://img.shields.io/github/v/release/backslash-app/backslash?style=flat-square&color=e81cff&label=release" alt="Latest release"/></a>
-  <a href="https://github.com/backslash-app/plugins"><img src="https://img.shields.io/badge/extensions-growing_every_week-7a22d6?style=flat-square" alt="Extensions"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b1d8f?style=flat-square" alt="MIT"/></a>
+  <a href="https://www.getbackslash.com"><img src="https://img.shields.io/badge/website-getbackslash.com-ff5ad9?style=flat-square&labelColor=0b0910" alt="Website: getbackslash.com"/></a>
+  <a href="https://github.com/backslash-app/backslash/releases/latest"><img src="https://img.shields.io/github/v/release/backslash-app/backslash?style=flat-square&color=e81cff&labelColor=0b0910&label=release" alt="Latest release"/></a>
+  <a href="https://github.com/backslash-app/plugins"><img src="https://img.shields.io/badge/extensions-growing_every_week-7a22d6?style=flat-square&labelColor=0b0910" alt="Extensions"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5b3bd6?style=flat-square&labelColor=0b0910" alt="MIT"/></a>
+</p>
+
+<p align="center">
+  <a href="https://www.getbackslash.com"><code>./website</code></a>&nbsp;
+  <a href="#install"><code>./install</code></a>&nbsp;
+  <a href="https://github.com/backslash-app/plugins"><code>./extensions</code></a>&nbsp;
+  <a href="docs/USAGE.md"><code>./guide</code></a>&nbsp;
+  <a href="docs/EXTENSIONS.md"><code>./write-an-extension</code></a>
 </p>
 
 <p align="center">
   <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" alt="Backslash in action: Linear, GitHub, Kubernetes, Git and Dev Utils from the keyboard" width="100%"/></a>
-  <br/><sub><a href="docs/media/demo.mp4">▶ Watch it in HD</a></sub>
-</p>
-
-<p align="center">
-  <a href="https://www.getbackslash.com"><b>getbackslash.com</b></a> ·
-  <a href="#install"><b>Install</b></a> ·
-  <a href="https://github.com/backslash-app/plugins"><b>Extensions</b></a> ·
-  <a href="docs/USAGE.md">Guide</a> ·
-  <a href="docs/EXTENSIONS.md">Write an extension</a>
+  <br/><sub><a href="docs/media/demo.mp4">&gt; watch it in HD</a></sub>
 </p>
 
 ---
@@ -50,12 +45,12 @@ JWT without leaving the keyboard.
 
 |  |  |
 |---|---|
-| ⚡ **Instant** | One small Rust + GTK4 binary that stays in the background. Wayland and X11. |
-| 🐧 **Made for Linux** | Your apps (Flatpak and Snap too), your icon theme, your light or dark mode. GNOME, KDE, Hyprland, Sway, niri… |
-| 🧩 **Extensions for everything** | A large and growing library, installed from the built-in store. Each one says what it may access, you approve it once, and the sandbox enforces it. |
-| 🛠️ **Built for developers** | Extensions in TypeScript, no build step. Scripts in any language become commands. Everything runs from the terminal too: `backslash run github/pull-requests --json`. |
-| 📋 **Useful from day one** | Clipboard history, file search, window switcher, snippets and quicklinks. Calculator and conversions as you type, from the store. |
-| 🔓 **Yours** | Open source (MIT). No account, no telemetry, no paywall. Plain config files for your dotfiles. |
+| `>_` **Instant** | One small Rust + GTK4 binary that stays in the background. Wayland and X11. |
+| `[~]` **Made for Linux** | Your apps (Flatpak and Snap too), your icon theme, your light or dark mode. GNOME, KDE, Hyprland, Sway, niri… |
+| `[+]` **Extensions for everything** | A large and growing library, installed from the built-in store. Each one says what it may access, you approve it once, and the sandbox enforces it. |
+| `</>` **Built for developers** | Extensions in TypeScript, no build step. Scripts in any language become commands. Everything runs from the terminal too: `backslash run github/pull-requests --json`. |
+| `[#]` **Useful from day one** | Clipboard history, file search, window switcher, snippets and quicklinks. Calculator and conversions as you type, from the store. |
+| `[*]` **Yours** | Open source (MIT). No account, no telemetry, no paywall. Plain config files for your dotfiles. |
 
 ## Extensions for developers
 
